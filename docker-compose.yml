@@ -1,0 +1,51 @@
+# inspection-doc-contradiction-detector
+# 迎检材料跨文档矛盾检测器 - Docker Compose 示例
+
+services:
+  # 迎检材料矛盾检测服务
+  detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inspection-detector
+    ports:
+      - "8000:8000"  # FastAPI 服务端口
+    volumes:
+      # 挂载本地数据目录（替换容器内的 /app/data）
+      - ./data:/app/data
+      # 挂载输出目录
+      - ./output:/app/output
+      # 挂载 .env 文件（包含 API key）
+      # - ./.env:/app/.env
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - API_PROVIDER=anthropic
+      - DATA_DIR=/app/data
+      - OUTPUT_DIR=/app/output
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # CLI 独立运行示例（无需启动服务）
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: inspection-detector-cli
+    command: python -m src.engine --data-dir /app/data --output /app/output/result.json --dry-run
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+      # - ./.env:/app/.env
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    env_file:
+      - .env
+    profiles:
+      - cli  # 使用 docker compose --profile cli 运行

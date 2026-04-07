@@ -1,0 +1,67 @@
+{
+  "doc_type": "整改台账",
+  "department": "心血管内科",
+  "ledger_date": "2024-12-10",
+  "managed_by": "李护士长",
+  "status": "有效",
+  "items": [
+    {
+      "issue_id": "F-001",
+      "original_finding": "部分出院病历首页主要诊断填写不规范",
+      "整改措施": "组织全科医师学习病历书写规范，更新电子病历模板",
+      "responsible_person": "张主任",
+      "responsible_unit": "心血管内科",
+      "created_date": "2024-10-22",
+      "deadline": "2024-12-31",
+      "completion_date": "2024-11-28",
+      "status": "已完成",
+      "verification_method": "抽查50份出院病历，合格率达95%",
+      "remarks": "整改效果良好"
+    },
+    {
+      "issue_id": "F-002",
+      "original_finding": "特殊药品库存记录与实际库存存在差异",
+      "整改措施": "更换为条码管理系统",
+      "responsible_person": "王药师",
+      "responsible_unit": "药剂科",
+      "created_date": "2024-11-07",
+      "deadline": "2025-01-15",
+      "completion_date": "2024-12-05",
+      "status": "已完成",
+      "verification_method": "连续盘点一周无差异",
+      "remarks": "系统已于12月5日全面上线"
+    },
+    {
+      "issue_id": "F-003",
+      "original_finding": "心电监护仪定期维护记录缺失",
+      "整改措施": "补充全部21台心电监护仪的维护记录",
+      "responsible_person": "刘技师",
+      "responsible_unit": "设备科",
+      "created_date": "2024-11-20",
+      "deadline": "2024-12-01",
+      "completion_date": "2024-11-25",
+      "status": "已完成",
+      "verification_method": "现场核查21台设备均已补录",
+      "remarks": "记录已全部上传至设备管理系统"
+    },
+    {
+      "issue_id": "F-005",
+      "original_finding": "急诊绿色通道流程不规范",
+      "整改措施": "重新设计绿色通道流程图，增加时间节点记录",
+      "responsible_person": "陈副主任",
+      "responsible_unit": "急诊科",
+      "created_date": "2024-11-15",
+      "deadline": "2024-12-20",
+      "completion_date": null,
+      "status": "整改中",
+      "verification_method": "试运行新流程后评估",
+      "remarks": "新流程已在急诊试运行"
+    }
+  ],
+  "summary": {
+    "total_items": 4,
+    "completed": 3,
+    "in_progress": 1,
+    "overdue": 0
+  }
+}

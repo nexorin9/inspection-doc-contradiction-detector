@@ -1,0 +1,61 @@
+{
+  "doc_type": "科室自查报告",
+  "department": "心血管内科",
+  "reporting_period": "2024年第四季度",
+  "report_date": "2024-12-15",
+  "reported_by": "张主任",
+  "status": "已提交",
+  "findings": [
+    {
+      "id": "F-001",
+      "category": "病历书写",
+      "description": "部分出院病历首页主要诊断填写不规范",
+      "severity": "medium",
+      "discovered_date": "2024-10-20",
+      "整改措施": "已组织全科医师学习病历书写规范",
+      "整改状态": "整改中",
+      "expected_completion": "2024-12-31"
+    },
+    {
+      "id": "F-002",
+      "category": "药品管理",
+      "description": "特殊药品库存记录与实际库存存在差异",
+      "severity": "high",
+      "discovered_date": "2024-11-05",
+      "整改措施": "已更换库存管理系统",
+      "整改状态": "整改中",
+      "expected_completion": "2025-01-15"
+    },
+    {
+      "id": "F-003",
+      "category": "器械管理",
+      "description": "心电监护仪定期维护记录缺失",
+      "severity": "medium",
+      "discovered_date": "2024-11-18",
+      "整改措施": "已补充完成全部21台心电监护仪的维护记录",
+      "整改状态": "已完成",
+      "expected_completion": "2024-12-01"
+    },
+    {
+      "id": "F-004",
+      "category": "院感控制",
+      "description": "ICU物体表面清洁消毒记录不完整",
+      "severity": "medium",
+      "discovered_date": "2024-10-30",
+      "整改措施": "已重新设计消毒记录表单并培训护理人员",
+      "整改状态": "已完成",
+      "expected_completion": "2024-11-30"
+    }
+  ],
+  "summary": {
+    "total_findings": 4,
+    "high_severity": 1,
+    "medium_severity": 3,
+    "completed": 2,
+    "in_progress": 2
+  },
+  "unresolved_issues": [
+    "F-001 病历规范培训效果需下次检查验证",
+    "F-002 新系统上线后需观察稳定性"
+  ]
+}

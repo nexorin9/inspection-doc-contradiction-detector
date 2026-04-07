@@ -1,0 +1,61 @@
+{
+  "doc_type": "科主任办公会纪要",
+  "department": "心血管内科",
+  "meeting_date": "2024-12-08",
+  "meeting_location": "科室会议室",
+  "chairperson": "张主任",
+  "attendees": ["张主任", "李护士长", "王药师", "陈副主任", "刘技师"],
+  "secretary": "周秘书",
+  "agenda": [
+    "通报第四季度自查发现问题整改进展",
+    "讨论急诊绿色通道流程优化方案",
+    "部署下一阶段重点工作"
+  ],
+  "decisions": [
+    {
+      "item_number": "1",
+      "topic": "F-001 病历书写问题整改",
+      "decision": "继续执行当前整改方案，延后至2025年2月完成，以确保培训效果",
+      "responsible": "张主任",
+      "deadline": "2025-02-28"
+    },
+    {
+      "item_number": "2",
+      "topic": "F-002 药品管理系统更换",
+      "decision": "暂停更换条码管理系统，维持原有手工记账方式",
+      "responsible": "王药师",
+      "deadline": "待定"
+    },
+    {
+      "item_number": "3",
+      "topic": "F-003 心电监护仪维护记录",
+      "decision": "设备科负责在12月15日前完成全部21台设备的第三方检测",
+      "responsible": "刘技师",
+      "deadline": "2024-12-15"
+    },
+    {
+      "item_number": "4",
+      "topic": "新增议题：F-006 床位利用率优化",
+      "decision": "开展床位周转率专项提升行动，目标在2025年一季度提升15%",
+      "responsible": "张主任",
+      "deadline": "2025-03-31"
+    }
+  ],
+  "action_items": [
+    {
+      "action_id": "A-001",
+      "description": "整理急诊绿色通道优化方案，提交医务科审批",
+      "responsible": "陈副主任",
+      "due_date": "2024-12-20",
+      "status": "进行中"
+    },
+    {
+      "action_id": "A-002",
+      "description": "汇总科室年度工作数据，准备年度述职",
+      "responsible": "张主任",
+      "due_date": "2024-12-25",
+      "status": "待启动"
+    }
+  ],
+  "next_meeting": "2024-12-22"
+}

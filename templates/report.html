@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迎检材料矛盾检测报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            padding: 32px;
+        }
+
+        /* 报告头部 */
+        .report-header {
+            border-bottom: 2px solid #e8ecf0;
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+
+        .report-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .report-meta {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .report-meta span {
+            margin-right: 20px;
+        }
+
+        /* 文档概览卡片 */
+        .doc-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .doc-card {
+            background: #f8fafc;
+            border: 1px solid #e8ecf0;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .doc-card-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .doc-card-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .doc-card-status {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .doc-card-status.complete {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .doc-card-status.incomplete {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        /* 评分概览 */
+        .score-overview {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .overall-score {
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .overall-score-value {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .overall-score-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .score-divider {
+            width: 1px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .score-details {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-item-value {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .score-item-label {
+            font-size: 12px;
+            opacity: 0.85;
+        }
+
+        /* 矛盾清单 */
+        .contradictions-section {
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+            padding-left: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .filter-bar {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .filter-select {
+            padding: 6px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .contradiction-count {
+            font-size: 14px;
+            color: #666;
+            margin-left: auto;
+        }
+
+        .contradiction-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .contradiction-table th {
+            background-color: #f8fafc;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e8ecf0;
+        }
+
+        .contradiction-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8ecf0;
+            vertical-align: top;
+        }
+
+        .contradiction-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .severity-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .severity-high {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        .severity-medium {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .severity-low {
+            background-color: #fef9c3;
+            color: #ca8a04;
+        }
+
+        .severity-uncertain {
+            background-color: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .confidence-bar {
+            width: 60px;
+            height: 6px;
+            background-color: #e8ecf0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background-color: #667eea;
+            border-radius: 3px;
+        }
+
+        .contradiction-detail {
+            display: none;
+            margin-top: 8px;
+            padding: 12px;
+            background-color: #f8fafc;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .contradiction-row.expanded + .contradiction-detail-row {
+            display: table-row;
+        }
+
+        /* 雷达图 */
+        .radar-section {
+            margin-bottom: 24px;
+        }
+
+        .radar-chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+        }
+
+        .radar-chart {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* 备注说明 */
+        .notes-section {
+            background-color: #f8fafc;
+            border: 1px solid #e8ecf0;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 24px;
+        }
+
+        .notes-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .notes-content {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .notes-content ul {
+            margin-left: 20px;
+        }
+
+        .notes-content li {
+            margin-bottom: 4px;
+        }
+
+        /* 页脚 */
+        .report-footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e8ecf0;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .filter-bar {
+                display: none;
+            }
+
+            .contradiction-detail-row {
+                display: table-row !important;
+            }
+
+            .contradiction-detail {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 报告头部 -->
+        <div class="report-header">
+            <h1 class="report-title">{{report_title}}</h1>
+            <div class="report-meta">
+                <span>生成时间：{{generated_at}}</span>
+                <span>检测范围：{{data_range}}</span>
+            </div>
+        </div>
+
+        <!-- 文档概览卡片 -->
+        <div class="doc-overview">
+            <div class="doc-card">
+                <div class="doc-card-title">科室自查报告</div>
+                <div class="doc-card-name">{{self_check_name}}</div>
+                <span class="doc-card-status {{self_check_status}}">{{self_check_status_text}}</span>
+            </div>
+            <div class="doc-card">
+                <div class="doc-card-title">整改台账</div>
+                <div class="doc-card-name">{{reform_ledger_name}}</div>
+                <span class="doc-card-status {{reform_ledger_status}}">{{reform_ledger_status_text}}</span>
+            </div>
+            <div class="doc-card">
+                <div class="doc-card-title">会议纪要</div>
+                <div class="doc-card-name">{{meeting_minutes_name}}</div>
+                <span class="doc-card-status {{meeting_minutes_status}}">{{meeting_minutes_status_text}}</span>
+            </div>
+        </div>
+
+        <!-- 评分概览 -->
+        <div class="score-overview">
+            <div class="overall-score">
+                <div class="overall-score-value">{{overall_score}}</div>
+                <div class="overall-score-label">综合评分</div>
+            </div>
+            <div class="score-divider"></div>
+            <div class="score-details">
+                <div class="score-item">
+                    <div class="score-item-value">{{completeness_score}}</div>
+                    <div class="score-item-label">完整性</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-item-value">{{consistency_score}}</div>
+                    <div class="score-item-label">一致性</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-item-value">{{timeline_score}}</div>
+                    <div class="score-item-label">时间线</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 雷达图 -->
+        <div class="radar-section">
+            <h2 class="section-title">评分雷达图</h2>
+            <div class="radar-chart-container">
+                <svg class="radar-chart" viewBox="0 0 400 400">
+                    <!-- 背景网格 -->
+                    <g class="radar-grid" fill="none" stroke="#e8ecf0" stroke-width="1">
+                        <!-- 外层六边形 -->
+                        <polygon points="200,30 340,110 340,290 200,370 60,290 60,110" />
+                        <!-- 中层六边形 -->
+                        <polygon points="200,80 300,135 300,265 200,320 100,265 100,135" />
+                        <!-- 内层六边形 -->
+                        <polygon points="200,130 260,160 260,240 200,270 140,240 140,160" />
+                    </g>
+
+                    <!-- 轴线 -->
+                    <g class="radar-axes" stroke="#ccc" stroke-width="1">
+                        <line x1="200" y1="200" x2="200" y2="30" />
+                        <line x1="200" y1="200" x2="340" y2="110" />
+                        <line x1="200" y1="200" x2="340" y2="290" />
+                        <line x1="200" y1="200" x2="200" y2="370" />
+                        <line x1="200" y1="200" x2="60" y2="290" />
+                        <line x1="200" y1="200" x2="60" y2="110" />
+                    </g>
+
+                    <!-- 数据区域 -->
+                    <polygon
+                        class="radar-data"
+                        points="{{radar_data_points}}"
+                        fill="rgba(102, 126, 234, 0.3)"
+                        stroke="#667eea"
+                        stroke-width="2"
+                    />
+
+                    <!-- 数据点 -->
+                    <g class="radar-points">
+                        <circle cx="{{completeness_x}}" cy="{{completeness_y}}" r="6" fill="#667eea" />
+                        <circle cx="{{consistency_x}}" cy="{{consistency_y}}" r="6" fill="#667eea" />
+                        <circle cx="{{timeline_x}}" cy="{{timeline_y}}" r="6" fill="#667eea" />
+                    </g>
+
+                    <!-- 标签 -->
+                    <g class="radar-labels" font-size="14" fill="#333" text-anchor="middle">
+                        <text x="200" y="20">完整性</text>
+                        <text x="355" y="110">{{completeness_score}}</text>
+                        <text x="355" y="300">一致性</text>
+                        <text x="200" y="385">{{consistency_score}}</text>
+                        <text x="45" y="300">时间线</text>
+                        <text x="45" y="110">{{timeline_score}}</text>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 矛盾清单 -->
+        <div class="contradictions-section">
+            <h2 class="section-title">矛盾清单</h2>
+            <div class="filter-bar">
+                <span class="filter-label">按严重程度筛选：</span>
+                <select class="filter-select" id="severityFilter" onchange="filterContradictions()">
+                    <option value="all">全部</option>
+                    <option value="high">高危</option>
+                    <option value="medium">中危</option>
+                    <option value="low">低危</option>
+                    <option value="uncertain">不确定</option>
+                </select>
+                <span class="contradiction-count">共 <span id="contradictionCount">{{contradiction_count}}</span> 条矛盾</span>
+            </div>
+            <table class="contradiction-table">
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">严重程度</th>
+                        <th style="width: 100px;">涉及文档</th>
+                        <th>矛盾描述</th>
+                        <th style="width: 80px;">置信度</th>
+                    </tr>
+                </thead>
+                <tbody id="contradictionTableBody">
+                    {{contradictions_rows}}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 备注说明 -->
+        <div class="notes-section">
+            <div class="notes-title">报告说明</div>
+            <div class="notes-content">
+                <ul>
+                    <li><strong>高危矛盾（红色）</strong>：直接导致材料失实，必须在提交前整改</li>
+                    <li><strong>中危矛盾（橙色）</strong>：存在逻辑不一致，建议核对确认</li>
+                    <li><strong>低危矛盾（黄色）</strong>：轻微不一致，可作为参考信息</li>
+                    <li><strong>不确定（灰色）</strong>：置信度低于70%，需人工复核</li>
+                    <li>综合评分 = 完整性×30% + 一致性×40% + 时间线×30%</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="report-footer">
+            本报告由 inspection-doc-contradiction-detector 自动生成 | 仅供参考，以人工审核为准
+        </div>
+    </div>
+
+    <script>
+        function filterContradictions() {
+            const filter = document.getElementById('severityFilter').value;
+            const rows = document.querySelectorAll('.contradiction-row');
+
+            rows.forEach(row => {
+                const severity = row.getAttribute('data-severity');
+                if (filter === 'all' || severity === filter) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // 更新计数
+            const visibleCount = Array.from(rows).filter(row =>
+                filter === 'all' || row.getAttribute('data-severity') === filter
+            ).length;
+            document.getElementById('contradictionCount').textContent = visibleCount;
+        }
+
+        function toggleDetail(row) {
+            row.classList.toggle('expanded');
+        }
+
+        // 点击行展开详情
+        document.querySelectorAll('.contradiction-row').forEach(row => {
+            row.style.cursor = 'pointer';
+            row.addEventListener('click', () => toggleDetail(row));
+        });
+    </script>
+</body>
+</html>

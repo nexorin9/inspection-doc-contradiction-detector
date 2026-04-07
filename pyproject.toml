@@ -1,0 +1,41 @@
+[project]
+name = "inspection-doc-contradiction-detector"
+version = "0.1.0"
+description = "迎检材料跨文档矛盾检测器 — 对等级评审/飞检材料进行 OCR + LLM 矛盾检测"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Hospital AI Tools"}
+]
+keywords = ["hospital", "inspection", "contradiction-detection", "llm", "medical"]
+
+dependencies = [
+    "anthropic>=0.21.0",
+    "pypdf>=4.0.0",
+    "pytesseract>=0.3.10",
+    "python-dotenv>=1.0.0",
+    "pytest>=8.0.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
